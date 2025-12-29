@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- ==============================
+         Logback 日志配置文件
+         控制台输出 + 文件滚动输出
+         ============================== -->
+
+    <!-- 控制台输出 -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!-- 日志格式说明：
+                 %d      日志时间
+                 %thread 线程名
+                 %-5level 日志级别（左对齐，占5位）
+                 %logger{50} 日志记录器名称（最多显示50字符）
+                 %msg     日志消息
+                 %n       换行符
+            -->
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <!-- 文件滚动输出 -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!-- 日志滚动策略：按日期 + 文件大小 -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 日志文件路径和命名规则 -->
+            <FileNamePattern>
+                /usr/local/tlias-app/logs/tlias-%d{yyyy-MM-dd}.%i.log
+            </FileNamePattern>
+
+            <!-- 保留30天的历史日志文件 -->
+            <MaxHistory>30</MaxHistory>
+
+            <!-- 单个日志文件最大10MB，超出则自动滚动 -->
+            <maxFileSize>10MB</maxFileSize>
+        </rollingPolicy>
+
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <!-- 根日志配置 -->
+    <root level="info">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>
